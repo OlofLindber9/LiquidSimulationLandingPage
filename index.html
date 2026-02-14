@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Liquid Simulation — Real-Time SPH Fluid Physics</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Animated background -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-logo">
+      <svg class="logo-icon" viewBox="0 0 32 32" width="32" height="32">
+        <circle cx="16" cy="16" r="12" fill="url(#logoGrad)" opacity="0.9"/>
+        <circle cx="12" cy="13" r="3" fill="rgba(255,255,255,0.5)"/>
+        <defs>
+          <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#60a5fa"/>
+            <stop offset="100%" stop-color="#3b82f6"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <span>Liquid Sim</span>
+    </div>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#download" class="nav-cta">Download</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">Real-Time Physics Simulation</div>
+      <h1>
+        <span class="hero-line">Feel the</span>
+        <span class="hero-line gradient-text">Flow.</span>
+      </h1>
+      <p class="hero-subtitle">
+        A stunning real-time 2D fluid simulator powered by Smoothed Particle Hydrodynamics.
+        Watch 5,000 particles dance under gravity, pressure, and viscosity — rendered as a
+        beautiful continuous fluid with Phong lighting.
+      </p>
+      <div class="hero-actions">
+        <a href="#download" class="btn btn-primary">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          Download Free
+        </a>
+        <a href="#how-it-works" class="btn btn-secondary">Learn More</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-number">5,000</span>
+          <span class="stat-label">Particles</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-number">60</span>
+          <span class="stat-label">FPS Real-Time</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-number">8</span>
+          <span class="stat-label">Substeps / Frame</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-mockup">
+        <div class="mockup-bar">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+          <span class="mockup-title">WaterSimulation.exe</span>
+        </div>
+        <div class="mockup-screen">
+          <img src="images/image1.png" alt="Liquid Simulation — splashing water with Phong lighting">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features" class="features">
+    <div class="section-header">
+      <span class="section-tag">Why It's Special</span>
+      <h2>Physics That <span class="gradient-text">Feels Real</span></h2>
+      <p class="section-desc">Every drop is simulated. Every wave is emergent. No shortcuts, no pre-baked animations.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg viewBox="0 0 48 48" width="48" height="48">
+            <circle cx="24" cy="24" r="20" fill="none" stroke="url(#grad1)" stroke-width="2"/>
+            <circle cx="18" cy="20" r="4" fill="#60a5fa" opacity="0.7"/>
+            <circle cx="28" cy="18" r="3" fill="#3b82f6" opacity="0.6"/>
+            <circle cx="24" cy="28" r="5" fill="#2563eb" opacity="0.5"/>
+            <circle cx="32" cy="26" r="2.5" fill="#60a5fa" opacity="0.8"/>
+            <defs><linearGradient id="grad1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#2563eb"/></linearGradient></defs>
+          </svg>
+        </div>
+        <h3>SPH Physics Engine</h3>
+        <p>Smoothed Particle Hydrodynamics with spatial hashing for O(1) neighbor lookups. Density, pressure, and viscosity forces create authentic fluid behavior.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg viewBox="0 0 48 48" width="48" height="48">
+            <rect x="6" y="6" width="36" height="36" rx="4" fill="none" stroke="url(#grad2)" stroke-width="2"/>
+            <path d="M6 30 Q18 20 24 28 Q30 36 42 24" fill="none" stroke="#60a5fa" stroke-width="2.5"/>
+            <circle cx="24" cy="28" r="3" fill="#3b82f6"/>
+            <defs><linearGradient id="grad2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#2563eb"/></linearGradient></defs>
+          </svg>
+        </div>
+        <h3>Two-Pass Rendering</h3>
+        <p>Gaussian splat pass creates a smooth density field, then a fluid pass extracts the surface with gradient-based normals and Phong lighting with specular highlights.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg viewBox="0 0 48 48" width="48" height="48">
+            <path d="M24 4 L24 44" stroke="url(#grad3)" stroke-width="2" stroke-dasharray="4 4"/>
+            <circle cx="24" cy="12" r="6" fill="none" stroke="#60a5fa" stroke-width="2"/>
+            <circle cx="24" cy="24" r="6" fill="none" stroke="#3b82f6" stroke-width="2"/>
+            <circle cx="24" cy="36" r="6" fill="none" stroke="#2563eb" stroke-width="2"/>
+            <text x="24" y="15" text-anchor="middle" fill="#60a5fa" font-size="8" font-weight="bold">8</text>
+            <defs><linearGradient id="grad3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#2563eb"/></linearGradient></defs>
+          </svg>
+        </div>
+        <h3>8 Substeps / Frame</h3>
+        <p>Sub-frame physics stepping ensures rock-solid stability even with thousands of particles colliding and splashing in the container.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg viewBox="0 0 48 48" width="48" height="48">
+            <path d="M12 36 L24 12 L36 36" fill="none" stroke="url(#grad4)" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="24" cy="12" r="3" fill="#60a5fa"/>
+            <path d="M18 28 Q24 22 30 28" fill="none" stroke="#3b82f6" stroke-width="2"/>
+            <defs><linearGradient id="grad4" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#2563eb"/></linearGradient></defs>
+          </svg>
+        </div>
+        <h3>Interactive Controls</h3>
+        <p>Push water with your mouse, spawn particles on the fly, and reset instantly. The simulation responds to your every move in real time.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg viewBox="0 0 48 48" width="48" height="48">
+            <rect x="8" y="8" width="32" height="32" rx="3" fill="none" stroke="url(#grad5)" stroke-width="2"/>
+            <path d="M8 20 L40 20" stroke="#60a5fa" stroke-width="1" opacity="0.4"/>
+            <path d="M8 30" stroke="#60a5fa" stroke-width="1" opacity="0.4"/>
+            <path d="M16 20 L16 40" stroke="#3b82f6" stroke-width="1.5" opacity="0.3"/>
+            <circle cx="24" cy="28" r="8" fill="#2563eb" opacity="0.15"/>
+            <circle cx="24" cy="28" r="4" fill="#60a5fa" opacity="0.4"/>
+            <defs><linearGradient id="grad5" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#2563eb"/></linearGradient></defs>
+          </svg>
+        </div>
+        <h3>OpenGL 3.3 Rendering</h3>
+        <p>Hardware-accelerated rendering with off-screen framebuffers, additive blending, and shader-based surface extraction for buttery smooth visuals.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg viewBox="0 0 48 48" width="48" height="48">
+            <path d="M14 34 L14 20 L24 14 L34 20 L34 34" fill="none" stroke="url(#grad6)" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M10 38 L38 38" stroke="#60a5fa" stroke-width="2"/>
+            <path d="M24 14 L24 8" stroke="#3b82f6" stroke-width="2"/>
+            <circle cx="24" cy="6" r="2" fill="#60a5fa"/>
+            <defs><linearGradient id="grad6" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#2563eb"/></linearGradient></defs>
+          </svg>
+        </div>
+        <h3>Lightweight & Fast</h3>
+        <p>No bloated frameworks. Pure C++17 and OpenGL — boots in under a second and runs at 60 FPS on modest hardware. GLFW is the only dependency.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section id="gallery" class="gallery">
+    <div class="section-header">
+      <span class="section-tag">See It In Action</span>
+      <h2>Visual <span class="gradient-text">Gallery</span></h2>
+      <p class="section-desc">Screenshots showcasing the fluid simulation in action.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item large">
+        <img src="images/image1.png" alt="Fluid simulation — water splashing with droplets in mid-air">
+      </div>
+      <div class="gallery-item">
+        <img src="images/image2.png" alt="Fluid simulation — water stream arcing upward">
+      </div>
+      <div class="gallery-item">
+        <img src="images/image3.png" alt="Fluid simulation — droplets and blobs mid-splash">
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section id="how-it-works" class="how-it-works">
+    <div class="section-header">
+      <span class="section-tag">Under The Hood</span>
+      <h2>How The <span class="gradient-text">Magic</span> Happens</h2>
+      <p class="section-desc">Two elegant systems working in harmony to bring water to life.</p>
+    </div>
+    <div class="pipeline">
+      <div class="pipeline-step">
+        <div class="step-number">01</div>
+        <div class="step-content">
+          <h3>Spatial Hashing</h3>
+          <p>Particles are bucketed into a grid where each cell matches the smoothing radius. Neighbor lookups become O(1) instead of O(n&sup2;), making 5,000 particles feel effortless.</p>
+        </div>
+      </div>
+      <div class="pipeline-connector"></div>
+      <div class="pipeline-step">
+        <div class="step-number">02</div>
+        <div class="step-content">
+          <h3>Density &amp; Pressure</h3>
+          <p>A Poly6 kernel estimates density from nearby particles. Pressure derives from density using a stiffness coefficient — only positive pressures are kept to prevent vacuum collapse.</p>
+        </div>
+      </div>
+      <div class="pipeline-connector"></div>
+      <div class="pipeline-step">
+        <div class="step-number">03</div>
+        <div class="step-content">
+          <h3>Force Accumulation</h3>
+          <p>Spiky gradient kernels create pressure forces that push particles apart. Viscosity forces via Laplacian kernels smooth velocity differences for that satisfying, realistic flow.</p>
+        </div>
+      </div>
+      <div class="pipeline-connector"></div>
+      <div class="pipeline-step">
+        <div class="step-number">04</div>
+        <div class="step-content">
+          <h3>Two-Pass Render</h3>
+          <p>Gaussian splats create a density field, then the fluid pass extracts the surface, computes normals from gradients, and applies Phong lighting with depth-based color shifts.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Controls Section -->
+  <section class="controls-section">
+    <div class="section-header">
+      <span class="section-tag">Simple & Intuitive</span>
+      <h2>Easy <span class="gradient-text">Controls</span></h2>
+    </div>
+    <div class="controls-grid">
+      <div class="control-card">
+        <div class="control-key">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 19V5M5 12l7-7 7 7"/>
+          </svg>
+          LMB + Drag
+        </div>
+        <p>Push water away from your cursor</p>
+      </div>
+      <div class="control-card">
+        <div class="control-key">
+          <kbd>F</kbd>
+        </div>
+        <p>Hold to spawn particles at cursor</p>
+      </div>
+      <div class="control-card">
+        <div class="control-key">
+          <kbd>R</kbd>
+        </div>
+        <p>Reset the entire simulation</p>
+      </div>
+      <div class="control-card">
+        <div class="control-key">
+          <kbd>Esc</kbd>
+        </div>
+        <p>Quit the application</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Download CTA Section -->
+  <section id="download" class="download-section">
+    <div class="download-glow"></div>
+    <div class="download-content">
+      <h2>Ready to <span class="gradient-text">Dive In?</span></h2>
+      <p>Download the simulation and experience real-time fluid physics on your own machine. Free, open-source, and runs on any OpenGL 3.3 capable GPU.</p>
+      <div class="download-cards">
+        <div class="download-card">
+          <div class="os-icon">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/>
+            </svg>
+          </div>
+          <h3>Windows</h3>
+          <p>Windows 10 / 11</p>
+          <a href="dist/LiquidSimulation.zip" class="btn btn-primary btn-download" download>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            Download .zip
+          </a>
+        </div>
+        <div class="download-card">
+          <div class="os-icon">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/>
+            </svg>
+          </div>
+          <h3>Build From Source</h3>
+          <p>Linux / macOS / Windows</p>
+          <a href="https://github.com/OlofLindber9/LiquidSimulation" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-download">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/>
+            </svg>
+            View on GitHub
+          </a>
+        </div>
+      </div>
+      <div class="download-requirements">
+        <h4>Requirements</h4>
+        <div class="req-pills">
+          <span class="pill">OpenGL 3.3</span>
+          <span class="pill">C++17</span>
+          <span class="pill">CMake 3.20+</span>
+          <span class="pill">Windows / Linux / macOS</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-logo">
+        <svg class="logo-icon" viewBox="0 0 32 32" width="24" height="24">
+          <circle cx="16" cy="16" r="12" fill="url(#logoGrad2)" opacity="0.9"/>
+          <circle cx="12" cy="13" r="3" fill="rgba(255,255,255,0.5)"/>
+          <defs>
+            <linearGradient id="logoGrad2" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#60a5fa"/>
+              <stop offset="100%" stop-color="#3b82f6"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span>Liquid Simulation</span>
+      </div>
+      <p class="footer-note">Built with C++17, OpenGL, and a love for physics.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
